@@ -1,0 +1,1 @@
+[Setup](https://github.com/ccphan/wikiit/wiki/Setup)
