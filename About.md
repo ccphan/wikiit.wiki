@@ -1,1 +1,1 @@
-About me
+Personal wiki on self development stuff.  Nothing to interest anyone else.
