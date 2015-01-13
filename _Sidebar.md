@@ -1,1 +1,1 @@
-[Setup](https://github.com/ccphan/wikiit/wiki/Setup)
+[Home](https://github.com/ccphan/wikiit/wiki/Home)
