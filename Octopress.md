@@ -41,9 +41,7 @@ $ rake new_post["Setting up a Blog"]
 
 # You can use the post_url to link to your internal posts
 
-{% raw %}
-[link_text]({% post_url YYYY-MM-DD-your-internal-post %} "hover text")
-{% endraw %}
+\[link_text]({% post_url YYYY-MM-DD-your-internal-post %} "hover text")
 
 # Escaping characters
 
