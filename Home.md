@@ -3,4 +3,4 @@ Personal wiki for development.
 | **Unix** | **iOS** | **Git** | **Other** |
 | :-------: | :-----: | :-----: | :-------: |
 | | [Swift Basic - Codepath](https://github.com/codepath/ios_guides/wiki/Swift-Basics) | [Basic Ref](https://github.com/ccphan/wikiit/wiki/Git-Reference) | [Octopress](https://github.com/ccphan/wikiit/wiki/Octopress) |
-| | [Swift Intermediate - Codepath](https://github.com/codepath/ios_guides/wiki/Swift-Intermediate) | | |
+| | [Swift Intermediate - Codepath](https://github.com/codepath/ios_guides/wiki/Swift-Intermediate) | | [Mac OS reference] (https://github.com/ccphan/wikiit/wiki/Mac-usage-references) |
