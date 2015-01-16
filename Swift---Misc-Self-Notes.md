@@ -35,3 +35,10 @@ if let unwrappedVariable = optionalVariable {
 }
 ``` 
 
+# NSTimer 
+
+Creates and returns a new NSTimer object and schedules it on the current run loop in the default mode.
+```
+var timer = NSTimer.scheduledTimerWithTimeInterval(<#ti: NSTimeInterval#>, target: <#AnyObject#>, selector: <#Selector#>, userInfo: <#AnyObject?#>, repeats: <#Bool#>)
+```
+[See documentation] (https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSTimer_Class/#//apple_ref/occ/clm/NSTimer/scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:)
