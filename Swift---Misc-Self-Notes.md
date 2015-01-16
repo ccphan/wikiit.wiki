@@ -1,0 +1,37 @@
+# Optionals
+New concept in Swift.  Allows you to indicate the _absence_ of a value for _any type_.  This _valueless_ state is indicated by special value __nil__.
+
+## Defining an Optional variable
+```
+var optionalVariable: Int?
+# optionalVariable created and contains no value (indicated by nil)
+
+optionalVariable = 1
+# optionalVariable now contains optional value1
+```
+
+## Unwrapping
+If you were to inspect an optionalVariable you would notice that the value is not 1 but an optional value `{Some 1}`.  You can access the underlying value by appending __!__ (exclamation mark) to the optional variable.
+```    
+optionalVariable!
+```
+
+However unwrapping an optional variable with _nil_ will result in a compile error.  You would there need to check for _nil_ and if certain that the variable does contain a value, then unwrap it.  Something like:
+```
+if optionalVariable ! {
+  let unwrappedVariable = optionalVariable!
+  // do something with unwrappedVariable
+}
+```
+## Optional Binding
+“You use optional binding to find out whether an optional contains a value, and if so, to make that value available as a temporary constant or variable. Optional binding can be used with if and while statements to check for a value inside an optional, and to extract that value into a constant or variable, as part of a single action.”
+
+Excerpt From: Apple Inc. “The Swift Programming Language.” iBooks. https://itunes.apple.com/us/book/swift-programming-language/id881256329?mt=11
+
+So the previous code can be more succinctly done as:
+```
+if let unwrappedVariable = optionalVariable {
+  // do something with unwrappedVariable
+}
+``` 
+
