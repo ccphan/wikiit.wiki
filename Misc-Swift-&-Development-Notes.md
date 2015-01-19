@@ -102,3 +102,43 @@ This is a protocol with a bunch of optional methods to let you know about events
 
 Table views also have another property called dataSource – you can set it to a class that conforms to `UITableViewDataSource`. The difference is instead of notifying this class about events, the table view asks it for data – like how many rows to display, and what should be displayed in each row.
 The delegate is optional, but the dataSource is required. 
+
+# Creating TableViews
+1. Classe to conform to `UITableViewDelegate` and `UITableViewDataSource` protocols
+```
+class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSource { ... }
+```
+
+2. Implement the following methods:
+```
+// Tells the data source to return the number of rows in a given section of a table view. (required)
+func tableView(tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+  return cellContent.count
+}
+
+// Asks the data source for a cell to insert in a particular location of the table view. (required)
+func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
+  return UITableViewCell
+}
+
+// Tells the delegate that the specified row is now selected
+func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
+}
+```
+
+3. Typical implementation for cellForRowAtIndexPath:
+```
+func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
+  let cell = UITableViewCell(style: UITableViewCellStyle.Default, reuseIdentifier: "Cell")
+  //populate the cell label text property with contents
+  cell.textLabel?.text = cellContent[indexPath.row]
+  return cell
+}
+```
+Not that the `reuseIdentifier: "Cell"` references cell style template defined in interface builder.
+
+4. From storyboard interface builder - add a `Table View` from the Object Library to the `View Controller`.
+
+5. Interface builder attribute insepect - add _Prototype Cells_, select cell, specify the `Identifier' eg. "Cell"
+
+6. Open up View Controller Scene.  Right click on the Table View and attach outlets to the View Controller.  View Controller now will handle source and delegate control.
