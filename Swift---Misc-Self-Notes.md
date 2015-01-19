@@ -43,7 +43,7 @@ var timer = NSTimer.scheduledTimerWithTimeInterval(<#ti: NSTimeInterval#>, targe
 ```
 [See documentation] (https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSTimer_Class/#//apple_ref/occ/clm/NSTimer/scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:)
 
-# Protocols and Delegates
+# Protocols, Delegates and TableViews
 
 ## Protocols
 List of methods that specifies a 'contract' or 'interface'.
@@ -95,3 +95,10 @@ class DateSimulator {
 let sim = DateSimulator(a:Bob())
 sim.simulate()
 ```
+
+## TableViews
+Table views have a property called delegate – you can set it to a class that conforms to `UITableViewDelegate`. 
+This is a protocol with a bunch of optional methods to let you know about events like when a row is selected, or when the table view enters edit mode.
+
+Table views also have another property called dataSource – you can set it to a class that conforms to `UITableViewDataSource`. The difference is instead of notifying this class about events, the table view asks it for data – like how many rows to display, and what should be displayed in each row.
+The delegate is optional, but the dataSource is required. 
