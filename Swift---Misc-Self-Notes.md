@@ -18,7 +18,7 @@ optionalVariable!
 
 However unwrapping an optional variable with _nil_ will result in a compile error.  You would there need to check for _nil_ and if certain that the variable does contain a value, then unwrap it.  Something like:
 ```
-if optionalVariable ! {
+if optionalVariable != nil {
   let unwrappedVariable = optionalVariable!
   // do something with unwrappedVariable
 }
@@ -42,3 +42,56 @@ Creates and returns a new NSTimer object and schedules it on the current run loo
 var timer = NSTimer.scheduledTimerWithTimeInterval(<#ti: NSTimeInterval#>, target: <#AnyObject#>, selector: <#Selector#>, userInfo: <#AnyObject?#>, repeats: <#Bool#>)
 ```
 [See documentation] (https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSTimer_Class/#//apple_ref/occ/clm/NSTimer/scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:)
+
+# Protocols and Delegates
+
+## Protocols
+List of methods that specifies a 'contract' or 'interface'.
+
+Eg. Protocol declares a single method `Speak`
+```
+protocol Speaker {
+  func Speak()
+}
+```
+
+Any class that _conforms_ to this _Speaker_ protocol must implement `Speak` method.
+```
+class Bob: Speaker {
+  func Speak() {
+    println("Hello, I'm Bob")
+  }
+}
+```
+
+## Optional Protocols
+Specify the `@objc` and `optional` keywords.
+```
+@objc protocol Speaker {
+  func Speak()
+  optional func TellJoke()
+}
+```
+
+## Delegates
+Is simply a _variable_ that conforms to a protocol.
+
+Keeping with the Speaker protocol example:
+```
+class DateSimulator {
+ 
+  let a:Speaker
+ 
+  init(a:Speaker) {
+    self.a = a
+  }
+ 
+  func simulate() {
+    println("Off to dinner...")
+    a.Speak()
+  }
+}
+ 
+let sim = DateSimulator(a:Bob())
+sim.simulate()
+```
