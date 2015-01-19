@@ -104,12 +104,12 @@ Table views also have another property called dataSource – you can set it to a
 The delegate is optional, but the dataSource is required. 
 
 # Creating TableViews
-1. Classe to conform to `UITableViewDelegate` and `UITableViewDataSource` protocols
+* Class to conform to `UITableViewDelegate` and `UITableViewDataSource` protocols
 ```
 class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSource { ... }
 ```
 
-2. Implement the following methods:
+* Implement the following methods:
 ```
 // Tells the data source to return the number of rows in a given section of a table view. (required)
 func tableView(tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -126,19 +126,20 @@ func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSInde
 }
 ```
 
-3. Typical implementation for cellForRowAtIndexPath:
+* Typical implementation for cellForRowAtIndexPath:
 ```
 func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
   let cell = UITableViewCell(style: UITableViewCellStyle.Default, reuseIdentifier: "Cell")
+
   //populate the cell label text property with contents
   cell.textLabel?.text = cellContent[indexPath.row]
   return cell
 }
 ```
-Not that the `reuseIdentifier: "Cell"` references cell style template defined in interface builder.
+* Not that the `reuseIdentifier: "Cell"` references cell style template defined in interface builder.
 
-4. From storyboard interface builder - add a `Table View` from the Object Library to the `View Controller`.
+* From storyboard interface builder - add a `Table View` from the Object Library to the `View Controller`.
 
-5. Interface builder attribute insepect - add _Prototype Cells_, select cell, specify the `Identifier' eg. "Cell"
+* Interface builder attribute inspect - add _Prototype Cells_, select cell, specify the `Identifier' eg. "Cell"
 
-6. Open up View Controller Scene.  Right click on the Table View and attach outlets to the View Controller.  View Controller now will handle source and delegate control.
+* Open up View Controller Scene.  Right click on the Table View and attach outlets to the View Controller.  View Controller now will handle source and delegate control.
