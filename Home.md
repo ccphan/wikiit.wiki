@@ -4,6 +4,6 @@ Personal wiki for development.
 | :-------: | :-----: | :-----: | :-------: |
 | | [Swift Basic - Codepath](https://github.com/codepath/ios_guides/wiki/Swift-Basics) | [Basic Ref](https://github.com/ccphan/wikiit/wiki/Git-Reference) | [Octopress](https://github.com/ccphan/wikiit/wiki/Octopress) |
 | | [Swift Intermediate - Codepath](https://github.com/codepath/ios_guides/wiki/Swift-Intermediate) |[Git Flavored Markdown](https://help.github.com/articles/github-flavored-markdown/) | [Mac OS reference] (https://github.com/ccphan/wikiit/wiki/Mac-usage-references) |
-| | [Swift Misc Notes](https://github.com/ccphan/wikiit/wiki/Swift---Misc-Self-Notes) | | |
+| | [Swift Misc Notes](https://github.com/ccphan/wikiit/wiki/Misc-Swift-&-Development-Notes) | | |
 | | [UI Design](https://github.com/ccphan/wikiit/wiki/UI-Design) | | |
 
