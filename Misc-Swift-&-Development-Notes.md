@@ -143,3 +143,12 @@ func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexP
 * Interface builder attribute inspect - add _Prototype Cells_, select cell, specify the `Identifier' eg. "Cell"
 
 * Open up View Controller Scene.  Right click on the Table View and attach outlets to the View Controller.  View Controller now will handle source and delegate control.
+
+* If you need to reload data into a Table View your will need create a TableView outlet.  From there make a call to `reloadData()`.  Eg. Causes data to be reloaded when slider is moved.
+```
+@IBOutlet var table: UITableView!
+
+@IBAction func sliderMoved(sender: AnyObject) {
+ table.reloadData()        
+}
+```
