@@ -171,3 +171,39 @@ Note that NSUserDefaults returns a optional type AnyObject? that we need to cast
 * NSDate
 * NSArray
 * NSDictionary
+
+# Keyboard Management
+
+Steps to close out keyboard after use.
+
+* Class needs to conform to `UITextFieldDelegate`
+```
+class ViewController: UIViewController, UITextFieldDelegate { ... }
+```
+
+* Tell the var text: UITextField! that the view controller is the delegate
+```
+override func viewDidLoad() {
+  super.viewDidLoad()
+  // Do any additional setup after loading the view, typically from a nib.
+        
+  self.text.delegate = self
+}
+```
+
+* Keyboard ends when selecting anywhere on the view.
+```
+override func touchesBegan(touches: NSSet, withEvent event: UIEvent) {        
+  self.view.endEditing(true)        
+}
+```
+
+* Keyboard ends when the 'Return' is pressed.
+```
+func textFieldShouldReturn(textField: UITextField!) -> Bool {
+        
+  textField.resignFirstResponder()
+        
+  return true
+}
+```
