@@ -152,3 +152,22 @@ func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexP
  table.reloadData()        
 }
 ```
+
+# NSUserDefaults
+With the NSUserDefaults class, you can save settings and properties related to application or user data. For example, you could save a profile image set by the user or a default color scheme for the application. The objects will be saved in what is known as the iOS “defaults system”. The iOS defaults system is available throughout all of the code in your app, and any data saved to the defaults system will persist through application sessions.
+
+```
+// Eg. we can define a user "name" setting as set this to "Bob"
+NSUserDefaults.standardUserDefaults().setObject("Bob", forKey: "name")
+
+// We can retrieve the user name
+var name = NSUserDefaults.standardUserDefaults().objectForKey("name")! as String
+```
+Note that NSUserDefaults returns a optional type AnyObject? that we need to cast (in the above example case as String).  With NSUserDefaults you can save objects from the following class types:
+
+* NSData
+* NSString
+* NSNumber
+* NSDate
+* NSArray
+* NSDictionary
