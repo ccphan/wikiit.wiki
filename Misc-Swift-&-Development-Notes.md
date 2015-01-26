@@ -153,6 +153,13 @@ func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexP
 }
 ```
 
+Also, you can override the viewDidAppear for when the view appears
+```
+override func viewDidAppear(animated: Bool) {
+  table.reloadData()
+}
+```
+
 # NSUserDefaults
 With the NSUserDefaults class, you can save settings and properties related to application or user data. For example, you could save a profile image set by the user or a default color scheme for the application. The objects will be saved in what is known as the iOS “defaults system”. The iOS defaults system is available throughout all of the code in your app, and any data saved to the defaults system will persist through application sessions.
 
