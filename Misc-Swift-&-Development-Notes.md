@@ -207,3 +207,13 @@ func textFieldShouldReturn(textField: UITextField!) -> Bool {
   return true
 }
 ```
+
+# Segues
+Specifies a transition from one view to another.
+
+Steps to add a segue:
+1. Add View Controllers via the story board
+2. Ctrl-Click from View Controller A to B.
+3. You can adjust segue type.
+
+For more details see <https://developer.apple.com/library/ios/recipes/xcode_help-IB_storyboard/chapters/StoryboardSegue.html>
