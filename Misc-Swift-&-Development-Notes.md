@@ -226,15 +226,31 @@ Steps to add a segue:
 * You can adjust segue type.  Eg. Push navigation is designed for a drill-down interface, where you’re providing more information about whatever the user selected. Adding an item, on the other hand, is a modal operation—the user performs an action that’s complete and self-contained, and then returns from that scene to the main navigation. The appropriate method of presentation for this type of scene is a modal segue.  For more details see <https://developer.apple.com/library/ios/recipes/xcode_help-IB_storyboard/chapters/StoryboardSegue.html>
 
 ## Unwind Segues
-The method of presentation for this type of scene needs to be setup as a modal segue.
-
-In the view controller that is being unwind to needs to have the following function defined:
+* The method of presentation for this type of scene needs to be setup as a modal segue.
+* In the view controller that is being unwind to needs to have the following function defined:
 ```
 @IBAction func unwindToObjectives(segue: UIStoryboardSegue) {
 }
 ```
-
-Connect the buttons to the Exit icon in the dock of the scene.
+* Connect the buttons to the Exit icon in the dock of the scene.
+* You may need to uncomment and implement the `prepareForSegue` function e.g. to store/pass data across
+```
+override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+        // Get the new view controller using segue.destinationViewController.
+        // Pass the selected object to the new view controller.
+        
+        // only do something if the save button is pressed
+        if let buttonType = sender as? UIBarButtonItem {
+            if buttonType != self.saveButton {
+                return
+            }
+            else {
+                if (!toDoItemText.text.isEmpty) { toDoList.append(toDoItemText.text) }
+            }
+        }
+        
+    }
+```
 
 # Setting up Custom ViewControllers
 * Drag and Drop ViewControllers onto storyboard from object library
