@@ -160,6 +160,8 @@ override func viewDidAppear(animated: Bool) {
 }
 ```
 
+Note, if all you are needing is a Table view object it's possible just to use a TableViewController setup.
+
 # NSUserDefaults
 With the NSUserDefaults class, you can save settings and properties related to application or user data. For example, you could save a profile image set by the user or a default color scheme for the application. The objects will be saved in what is known as the iOS “defaults system”. The iOS defaults system is available throughout all of the code in your app, and any data saved to the defaults system will persist through application sessions.
 
@@ -221,9 +223,26 @@ Specifies a transition from one view to another.
 Steps to add a segue:
 * Add View Controllers via the story board.
 * Ctrl-Click from View Controller A to B.
-* You can adjust segue type.  For more details see <https://developer.apple.com/library/ios/recipes/xcode_help-IB_storyboard/chapters/StoryboardSegue.html>
+* You can adjust segue type.  Eg. Push navigation is designed for a drill-down interface, where you’re providing more information about whatever the user selected. Adding an item, on the other hand, is a modal operation—the user performs an action that’s complete and self-contained, and then returns from that scene to the main navigation. The appropriate method of presentation for this type of scene is a modal segue.  For more details see <https://developer.apple.com/library/ios/recipes/xcode_help-IB_storyboard/chapters/StoryboardSegue.html>
+
+## Unwind Segues
+The method of presentation for this type of scene needs to be setup as a modal segue.
+
+In the view controller that is being unwind to needs to have the following function defined:
+```
+@IBAction func unwindToObjectives(segue: UIStoryboardSegue) {
+}
+```
+
+Connect the buttons to the Exit icon in the dock of the scene.
 
 # Setting up Custom ViewControllers
 * Drag and Drop ViewControllers onto storyboard from object library
 * File > New > File... > Coca Touch Class
 * ViewController Identity Inspector set the Custom Class to the coca touch class defined above
+
+# Navigation Controllers
+Allows you to transition back and forward through a series of view controllers.
+
+* Select on a view controller. 
+* Editor > Embed In > Navigation Controller 
