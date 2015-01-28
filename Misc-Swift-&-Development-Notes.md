@@ -222,3 +222,8 @@ Steps to add a segue:
 * Add View Controllers via the story board.
 * Ctrl-Click from View Controller A to B.
 * You can adjust segue type.  For more details see <https://developer.apple.com/library/ios/recipes/xcode_help-IB_storyboard/chapters/StoryboardSegue.html>
+
+# Setting up Custom ViewControllers
+* Drag and Drop ViewControllers onto storyboard from object library
+* File > New > File... > Coca Touch Class
+* ViewController Identity Inspector set the Custom Class to the coca touch class defined above
