@@ -1,7 +1,7 @@
 # Optionals
 New concept in Swift.  Allows you to indicate the _absence_ of a value for _any type_.  This _valueless_ state is indicated by special value __nil__.
 
-## Defining an Optional variable
+### Defining an Optional variable
 ```
 var optionalVariable: Int?
 # optionalVariable created and contains no value (indicated by nil)
@@ -10,7 +10,7 @@ optionalVariable = 1
 # optionalVariable now contains optional value1
 ```
 
-## Unwrapping
+### Unwrapping
 If you were to inspect an optionalVariable you would notice that the value is not 1 but an optional value `{Some 1}`.  You can access the underlying value by appending __!__ (exclamation mark) to the optional variable.
 ```    
 optionalVariable!
@@ -23,7 +23,7 @@ if optionalVariable != nil {
   // do something with unwrappedVariable
 }
 ```
-## Optional Binding
+### Optional Binding
 “You use optional binding to find out whether an optional contains a value, and if so, to make that value available as a temporary constant or variable. Optional binding can be used with if and while statements to check for a value inside an optional, and to extract that value into a constant or variable, as part of a single action.”
 
 Excerpt From: Apple Inc. “The Swift Programming Language.” iBooks. https://itunes.apple.com/us/book/swift-programming-language/id881256329?mt=11
@@ -43,9 +43,15 @@ var timer = NSTimer.scheduledTimerWithTimeInterval(<#ti: NSTimeInterval#>, targe
 ```
 [See documentation] (https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSTimer_Class/#//apple_ref/occ/clm/NSTimer/scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:)
 
+### Formatting NSTimer
+```
+// returns in format Jan 29, 2015, 12:00PM
+creationDate = NSDateFormatter.localizedStringFromDate(NSDate(), dateStyle: .MediumStyle, timeStyle: .ShortStyle)
+```
+
 # Protocols, Delegates and TableViews
 
-## Protocols
+### Protocols
 List of methods that specifies a 'contract' or 'interface'.
 
 Eg. Protocol declares a single method `Speak`
@@ -64,7 +70,7 @@ class Bob: Speaker {
 }
 ```
 
-## Optional Protocols
+### Optional Protocols
 Specify the `@objc` and `optional` keywords.
 ```
 @objc protocol Speaker {
@@ -73,7 +79,7 @@ Specify the `@objc` and `optional` keywords.
 }
 ```
 
-## Delegates
+### Delegates
 Is simply a _variable_ that conforms to a protocol.
 
 Keeping with the Speaker protocol example:
@@ -96,7 +102,7 @@ let sim = DateSimulator(a:Bob())
 sim.simulate()
 ```
 
-## TableViews
+### TableViews
 Table views have a property called delegate – you can set it to a class that conforms to `UITableViewDelegate`. 
 This is a protocol with a bunch of optional methods to let you know about events like when a row is selected, or when the table view enters edit mode.
 
@@ -225,7 +231,7 @@ Steps to add a segue:
 * Ctrl-Click from View Controller A to B.
 * You can adjust segue type.  Eg. Push navigation is designed for a drill-down interface, where you’re providing more information about whatever the user selected. Adding an item, on the other hand, is a modal operation—the user performs an action that’s complete and self-contained, and then returns from that scene to the main navigation. The appropriate method of presentation for this type of scene is a modal segue.  For more details see <https://developer.apple.com/library/ios/recipes/xcode_help-IB_storyboard/chapters/StoryboardSegue.html>
 
-## Unwind Segues
+### Unwind Segues
 * The method of presentation for this type of scene needs to be setup as a modal segue.
 * In the view controller that is being unwind to needs to have the following function defined:
 ```
