@@ -258,6 +258,33 @@ override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
     }
 ```
 
+### Passing variable across View Controllers
+* In the receiving ViewController_R_ setup a holding variable
+```
+    // holding variable
+    var receivingVariable: String?
+   
+    override init() {
+        super.init()
+    }
+
+    required init(coder aDecoder: NSCoder) {
+        super.init(coder: aDecoder)
+    }
+```
+* In sending ViewController_S_ under the `prepareForSegue` setup the destination VC and assign the variable to be passed to the holding variable defined above
+```
+ override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
+        // Get the new view controller using segue.destinationViewController.
+        // Pass the selected object to the new view controller.
+        if (segue.identifier == "<identifier>") {
+          var destinationVC = segue.destinationViewController as ViewControllerR 
+          destinationVC.receivingVariable = <some variable>
+        }
+}
+```
+
+
 # Setting up Custom ViewControllers
 * Drag and Drop ViewControllers onto storyboard from object library
 * File > New > File... > Coca Touch Class
