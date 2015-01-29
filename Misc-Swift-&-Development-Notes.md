@@ -283,7 +283,7 @@ override func prepareForSegue(segue: UIStoryboardSegue, sender: AnyObject?) {
         }
 }
 ```
-
+* you should be able to access the value in ViewControllerR from receivingVariable now
 
 # Setting up Custom ViewControllers
 * Drag and Drop ViewControllers onto storyboard from object library
