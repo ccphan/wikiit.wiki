@@ -7,3 +7,6 @@ E.g. Centering a label with constraints on top margin, horizontal and vertical l
 * [setting the top margin, constraining vertical & horizontal length - image](https://github.com/ccphan/wikiit/blob/gh-pages/images/Alignment_1of3.png)
 * [centering - image](https://github.com/ccphan/wikiit/blob/gh-pages/images/Alignment_2of3.png)
 * [auto align on preview screen - image](https://github.com/ccphan/wikiit/blob/gh-pages/images/Alignment_3of3.png)
+
+
+![auto align on preview screen - image](https://github.com/ccphan/wikiit/blob/gh-pages/images/Alignment_3of3.png)
