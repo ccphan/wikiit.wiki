@@ -1,3 +1,6 @@
+# Contents
+* [[Unwrapping|https://github.com/ccphan/wikiit/wiki/Misc-Swift-&-Development-Notes#unwrapping]]
+
 # Optionals
 New concept in Swift.  Allows you to indicate the _absence_ of a value for _any type_.  This _valueless_ state is indicated by special value __nil__.
 
