@@ -38,6 +38,22 @@ if let unwrappedVariable = optionalVariable {
 }
 ``` 
 
+# Structures and Class
+Structures and Class are similar except for 2 main differences:
+1. Classes have can inheritance and Structures can not.
+2. Structures are passed by _value_ and classes by _reference_.
+
+# Implicit _let_ on function parameters
+
+i.e.
+```
+func somefunction (arg1: [String], arg2: Double) { ... }
+```
+Can be thought as:
+```
+func somefunction (let arg1: [String], let arg2: Double) { ... }
+```
+
 # NSTimer 
 
 Creates and returns a new NSTimer object and schedules it on the current run loop in the default mode.
