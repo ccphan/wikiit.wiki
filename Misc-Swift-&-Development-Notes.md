@@ -45,7 +45,7 @@ Structures and Class are similar except for 2 main differences:
 
 # Implicit _let_ on function parameters
 
-i.e.
+i.e. arguments are _read only_
 ```
 func somefunction (arg1: [String], arg2: Double) { ... }
 ```
