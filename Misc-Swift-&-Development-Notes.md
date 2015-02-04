@@ -54,6 +54,51 @@ Can be thought as:
 func somefunction (let arg1: [String], let arg2: Double) { ... }
 ```
 
+# Enum and the Printable protocol
+
+Say you had the following structures defined:
+```
+private enum Op { 
+    case Operand(Double)  // associate a double with enumerated case
+    case UniaryOperation(String, Double -> Double)  // associate function with this case
+    case BinaryOperation(String, (Double, Double) -> Double)
+}
+
+private var optStack = [Op]()
+```
+
+And you wanted to debug this via print statements to see the contents of the Op values in the stack.  What you would find is that Swift will try to convert the enum Op members to strings but the best it would do we be [(Enum Value)]
+
+```
+println("\(optStack)")
+
+# [(Enum Value), (Enum Value), (Enum Value), ... ]
+```
+
+What you'll need to do is have the enum conform to the `Printable` protocol and within the enum implement the computed `description` property.
+
+ private enum Op: Printable {  // implement Printable protocol which is just the computed property description
+    case Operand(Double)  // associate a double with enumerated case
+    case UniaryOperation(String, Double -> Double)  // associate function with this case
+    case BinaryOperation(String, (Double, Double) -> Double)
+   
+    // convert enum members into strings - for debugging
+    var description: String {
+        get {
+            switch self {
+            case .Operand(let operand):
+                return "\(operand)"
+            case .UniaryOperation(let symbol, _):
+                return symbol
+            case .BinaryOperation(let symbol, _):
+                return symbol
+            }
+        }
+    }
+    }
+```
+
+
 # NSTimer 
 
 Creates and returns a new NSTimer object and schedules it on the current run loop in the default mode.
