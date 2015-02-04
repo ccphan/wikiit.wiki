@@ -77,6 +77,7 @@ println("\(optStack)")
 
 What you'll need to do is have the enum conform to the `Printable` protocol and within the enum implement the computed `description` property.
 
+```
  private enum Op: Printable {  // implement Printable protocol which is just the computed property description
     case Operand(Double)  // associate a double with enumerated case
     case UniaryOperation(String, Double -> Double)  // associate function with this case
