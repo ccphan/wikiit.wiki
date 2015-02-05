@@ -92,6 +92,21 @@ padawans.map({
 
 ```
 
+# NSString
+
+```
+var newString = "HelloWorld"
+var newTypeString = NSString(string: newString)
+
+newTypeString.substringFromIndex(2)                                 # "lloWorld"
+newTypeString.substringToIndex(2)                                   # "He"
+newTypeString.substringWithRange(NSRange(location: 2, length: 5))   # "lloWo"
+newTypeString.containsString("Hello")                               # true
+newTypeString.componentsSeparatedByString("W")                      # ["Hello", "orld"]
+newTypeString.uppercaseString                                       # "HELLOWORLD"
+newTypeString.lowercaseString                                       # helloworld
+```
+
 # Structures and Class
 Structures and Class are similar except for 2 main differences:
 1. Classes have can inheritance and Structures can not.
