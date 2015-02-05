@@ -65,6 +65,29 @@ let mappedNumbersV2 = numbers.map() { number in 3 * number }
 mappedNumbersV2
 ```
 
+# Tuples
+
+```
+func jediGreet(name: String, ability: String) -> (farewell: String, mayTheForceBeWithYou: String) {
+    return ("Good bye, \(name).", " May the \(ability) be with you.")
+}
+
+let retValue = jediGreet("old friend", "Force")
+println(retValue)
+# " (Good bye, old friend.,  May the Force be with you.) "
+println(retValue.farewell)
+# " Good bye, old friend. "
+println(retValue.mayTheForceBeWithYou)
+# " May the Force be with you."
+
+let padawans = ["Knox", "Avitla", "Mennaus"]
+padawans.map({
+    (padawan: String) -> String in
+    "\(padawan) has been trained!"
+})
+# ["Knox has been trained!", "Avitla has been trained!", "Mennaus has been trained!"]
+```
+
 # Structures and Class
 Structures and Class are similar except for 2 main differences:
 1. Classes have can inheritance and Structures can not.
