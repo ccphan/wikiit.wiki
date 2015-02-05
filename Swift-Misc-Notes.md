@@ -38,6 +38,33 @@ if let unwrappedVariable = optionalVariable {
 }
 ``` 
 
+# Closures
+Functions are actually a special case of closures: blocks of code that can be called later. The code in a closure has access to things like variables and functions that were available in the scope where the closure was created, even if the closure is in a different scope when it is executed—you saw an example of this already with nested functions. You can write a closure without a name by surrounding code with braces ({}). Use in to separate the arguments and return type from the body.
+
+```
+var numbers = [20, 19, 7, 12]
+
+numbers.map({
+    (number: Int) -> Int in
+    let result = 3 * number
+    return result
+})
+```
+
+You have several options for writing closures more concisely. When a closure’s type is already known, such as the callback for a delegate, you can omit the type of its parameters, its return type, or both. Single statement closures implicitly return the value of their only statement.
+
+```
+let mappedNumbers = numbers.map({ number in 3 * number })
+mappedNumbers
+```
+
+And if the last parameter to a method is a closure, it can be written outside the parenthesis, as a trailing closure.
+
+```
+let mappedNumbersV2 = numbers.map() { number in 3 * number }
+mappedNumbersV2
+```
+
 # Structures and Class
 Structures and Class are similar except for 2 main differences:
 1. Classes have can inheritance and Structures can not.
