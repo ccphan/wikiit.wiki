@@ -75,8 +75,10 @@ func jediGreet(name: String, ability: String) -> (farewell: String, mayTheForceB
 let retValue = jediGreet("old friend", "Force")
 println(retValue)
 # " (Good bye, old friend.,  May the Force be with you.) "
+
 println(retValue.farewell)
 # " Good bye, old friend. "
+
 println(retValue.mayTheForceBeWithYou)
 # " May the Force be with you."
 
@@ -85,7 +87,9 @@ padawans.map({
     (padawan: String) -> String in
     "\(padawan) has been trained!"
 })
+
 # ["Knox has been trained!", "Avitla has been trained!", "Mennaus has been trained!"]
+
 ```
 
 # Structures and Class
